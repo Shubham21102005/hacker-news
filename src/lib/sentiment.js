@@ -22,8 +22,9 @@ export const analyzeSentiment = async (text) => {
     }
     const probs = data.probability;
     const score = Math.max(probs.neg, probs.neutral, probs.pos);
-    return { score, type };
+    return { type, score };
   } catch (error) {
     console.error("Error analyzing sentiment:", error);
+    return { type: "neutral", score: 0 };
   }
 };

@@ -1,5 +1,8 @@
-const BASE = "https://hacker-news.firebaseio.com/v0";
 import axios from "axios";
+import { analyzeSentiment } from "./sentiment";
+
+const BASE = "https://hacker-news.firebaseio.com/v0";
+
 export const getTopStoriesIds = async () => {
   const response = await axios.get(`${BASE}/topstories.json`);
   const storyIds = response.data;
@@ -18,7 +21,13 @@ export const getTopStories = async () => {
   const stories = [];
   for (const id of topStoriesIds) {
     const story = await getStory(id);
-    stories.push(story);
+    const sentiment = await analyzeSentiment(story.title);
+
+    stories.push({
+      ...story,
+      sentiment: sentiment.type,
+      sentimentScore: sentiment.score,
+    });
     await new Promise((r) => setTimeout(r, 50)); //added timeout to avoid rate limiting by firebase
   }
   return stories;
