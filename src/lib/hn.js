@@ -26,7 +26,7 @@ export const getTopStories = async () => {
     stories.push({
       ...story,
       sentiment: sentiment.type,
-      sentimentScore: sentiment.score,
+      sentimentScore: Math.abs(sentiment.score),
     });
     await new Promise((r) => setTimeout(r, 50)); //added timeout to avoid rate limiting by firebase
   }
